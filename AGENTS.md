@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- All visitor-facing copy lives in `src/lib/site-content.ts`; section components in `src/components/site/` only lay it out. Why: the owner's texts and prices change often and must be editable in one place.
+- Booking requests are delivered only to the owner's Telegram via the connector gateway (`src/lib/telegram.server.ts`), with no database. Why: the owner chose Telegram as the destination.
+- Photos are Lovable CDN assets imported through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
+- The site is dark-only: tokens live in `:root` of `src/styles.css`, no `.dark` block. Why: one visual direction, no theme switch.
