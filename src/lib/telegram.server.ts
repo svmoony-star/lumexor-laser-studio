@@ -1,13 +1,15 @@
 // Sends a plain-text message to the owner's Telegram chat through the Lovable connector gateway.
 const GATEWAY_URL = "https://connector-gateway.lovable.dev/telegram";
+// The owner's personal chat with the bot; TELEGRAM_CHAT_ID overrides it when set.
+const OWNER_CHAT_ID = "765880087";
 
 export type TelegramResult = { ok: true } | { ok: false; reason: "not_configured" | "failed" };
 
 export async function sendOwnerTelegramMessage(text: string): Promise<TelegramResult> {
   const lovableKey = process.env["LOVABLE_API_KEY"];
   const telegramKey = process.env["TELEGRAM_API_KEY"];
-  const chatId = process.env["TELEGRAM_CHAT_ID"];
-  if (!lovableKey || !telegramKey || !chatId) {
+  const chatId = process.env["TELEGRAM_CHAT_ID"] ?? OWNER_CHAT_ID;
+  if (!lovableKey || !telegramKey) {
     console.error("Telegram booking delivery is not configured");
     return { ok: false, reason: "not_configured" };
   }

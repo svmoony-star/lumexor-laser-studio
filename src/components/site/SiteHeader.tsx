@@ -39,7 +39,7 @@ export function SiteHeader() {
           </a>
           <a
             href="#booking"
-            className="rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
+            className="whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
             Безплатен тест
           </a>
