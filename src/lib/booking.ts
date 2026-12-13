@@ -26,7 +26,11 @@ export const bookingSchema = z.object({
 
 export type BookingInput = z.infer<typeof bookingSchema>;
 
+export function serviceLabel(id: string): string {
+  return SERVICES.find((s) => s.id === id)?.label ?? id;
+}
+
 export function formatBookingMessage(input: BookingInput): string {
-  const service = SERVICES.find((s) => s.id === input.service)?.label ?? input.service;
+  const service = serviceLabel(input.service);
   return `🚀 Нова заявка!\n👤 Име: ${input.name}\n📞 Тел: ${input.phone}\n🛠 Услуга: ${service}`;
 }
