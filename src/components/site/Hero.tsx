@@ -1,11 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import portrait from "@/assets/vitaliy-portrait.webp.asset.json";
-
-const FACTS = [
-  { value: "8+3", label: "години опит" },
-  { value: "Pico", label: "лазер от ново поколение" },
-  { value: "0 €", label: "консултация и тестов импулс" },
-];
+import { CTA, HERO } from "@/lib/site-content";
 
 export function Hero() {
   return (
@@ -14,22 +9,19 @@ export function Hero() {
         <div className="min-w-0">
           <p className="mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-primary">
             <span className="size-1.5 rounded-full bg-primary" />
-            Pico лазер · Пловдив
+            Nd:YAG лазер
           </p>
           <h1 className="text-[clamp(1.7rem,4.2vw,3.25rem)] font-medium leading-[1.12]">
-            Безопасно лазерно премахване на{" "}
-            <span className="text-primary">татуировки и перманентен грим</span>
+            Лазерно премахване на{" "}
+            <span className="text-primary">татуировки и перманентен грим</span> в Пловдив
           </h1>
-          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">
-            Заличаване на татуировки без белези и възстановяване на кожата след неуспешни опити в
-            Пловдив.
-          </p>
+          <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted-foreground">{HERO.text}</p>
           <div className="mt-9 flex flex-wrap gap-3">
             <a
               href="#booking"
               className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3.5 font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
             >
-              Безплатна консултация и тест
+              {CTA}
               <ArrowRight className="size-4" />
             </a>
             <a
@@ -40,11 +32,11 @@ export function Hero() {
             </a>
           </div>
           <dl className="mt-12 grid grid-cols-3 gap-4 border-t pt-7">
-            {FACTS.map((fact) => (
+            {HERO.facts.map((fact) => (
               <div key={fact.label} className="min-w-0">
                 <dt className="sr-only">{fact.label}</dt>
                 <dd>
-                  <span className="block font-display text-xl font-medium sm:text-2xl">
+                  <span className="block font-display text-base font-medium sm:text-2xl">
                     {fact.value}
                   </span>
                   <span className="mt-1 block text-xs leading-snug text-muted-foreground sm:text-sm">

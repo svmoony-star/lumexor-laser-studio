@@ -8,6 +8,9 @@ export function SiteFooter() {
           <span className="font-display text-foreground">LUMEXOR</span> · {CONTACT.address}
         </p>
         <div className="flex flex-wrap gap-6">
+          <a href="/premahvane-na-vezhdi" className="hover:text-foreground">
+            Премахване на вежди
+          </a>
           <a href={CONTACT.phoneHref} className="hover:text-foreground">
             {CONTACT.phoneDisplay}
           </a>

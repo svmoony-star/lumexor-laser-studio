@@ -2,19 +2,19 @@ import { useState, type FormEvent } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { CheckCircle2, MapPin, Phone } from "lucide-react";
-import { SERVICES, bookingSchema } from "@/lib/booking";
+import { FORM_CHOICES, bookingSchema } from "@/lib/booking";
 import { submitBooking } from "@/lib/booking.functions";
-import { CONTACT } from "@/lib/site-content";
+import { CONTACT, CTA } from "@/lib/site-content";
 
-type FieldErrors = { name?: string; phone?: string };
+type FieldErrors = { name?: string; phone?: string; service?: string };
 
 const fieldClass =
   "mt-2 h-13 w-full rounded-xl border border-input bg-background px-4 text-base text-foreground placeholder:text-muted-foreground/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring";
 
-export function Booking() {
+export function Booking({ initialService = "" }: { initialService?: string }) {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
-  const [service, setService] = useState<string>(SERVICES[0].id);
+  const [service, setService] = useState(initialService);
   const [errors, setErrors] = useState<FieldErrors>({});
   const send = useServerFn(submitBooking);
   const mutation = useMutation({ mutationFn: send });
@@ -29,6 +29,7 @@ export function Booking() {
       for (const issue of parsed.error.issues) {
         if (issue.path[0] === "name") next.name ??= issue.message;
         if (issue.path[0] === "phone") next.phone ??= issue.message;
+        if (issue.path[0] === "service") next.service ??= issue.message;
       }
       setErrors(next);
       return;
@@ -40,11 +41,10 @@ export function Booking() {
   return (
     <section id="booking" className="relative scroll-mt-16 border-t">
       <div className="laser-line absolute inset-x-0 top-0" aria-hidden="true" />
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-20 md:grid-cols-2 md:gap-16 md:py-28">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-16 md:grid-cols-2 md:gap-16 md:py-24">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">Запис</p>
-          <h2 className="mt-4 text-2xl font-medium leading-tight sm:text-3xl">
-            Вземи безплатна оценка и тест
+          <h2 className="text-2xl font-medium leading-tight sm:text-3xl">
+            Запазете безплатен тест
           </h2>
           <p className="mt-6 text-lg leading-relaxed text-muted-foreground">
             Имате ли опасения, че процедурата ще боли или че ще останат белези? Запишете се за
@@ -94,6 +94,33 @@ export function Booking() {
             </div>
           ) : (
             <form onSubmit={onSubmit} noValidate className="space-y-5">
+              <fieldset>
+                <legend className="text-lg font-semibold">Какво искате да премахнем?</legend>
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {FORM_CHOICES.map((item) => (
+                    <label
+                      key={item.id}
+                      className="flex min-h-16 cursor-pointer items-center rounded-xl border border-input bg-background px-4 py-3 font-semibold leading-snug transition-colors hover:bg-accent has-checked:border-primary has-checked:bg-primary has-checked:text-primary-foreground has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-ring"
+                    >
+                      <input
+                        type="radio"
+                        name="service"
+                        value={item.id}
+                        checked={service === item.id}
+                        onChange={() => setService(item.id)}
+                        aria-describedby={errors.service ? "booking-service-error" : undefined}
+                        className="sr-only"
+                      />
+                      {item.label}
+                    </label>
+                  ))}
+                </div>
+                {errors.service ? (
+                  <p id="booking-service-error" className="mt-2 text-sm text-destructive">
+                    {errors.service}
+                  </p>
+                ) : null}
+              </fieldset>
               <div>
                 <label htmlFor="booking-name" className="text-sm font-semibold">
                   Вашето име
@@ -139,24 +166,6 @@ export function Booking() {
                   </p>
                 ) : null}
               </div>
-              <div>
-                <label htmlFor="booking-service" className="text-sm font-semibold">
-                  Услуга
-                </label>
-                <select
-                  id="booking-service"
-                  name="service"
-                  value={service}
-                  onChange={(e) => setService(e.target.value)}
-                  className={fieldClass}
-                >
-                  {SERVICES.map((item) => (
-                    <option key={item.id} value={item.id}>
-                      {item.label}
-                    </option>
-                  ))}
-                </select>
-              </div>
               {failed ? (
                 <p role="alert" className="text-sm text-destructive">
                   Заявката не беше изпратена. Моля, обадете се на {CONTACT.phoneDisplay}.
@@ -167,7 +176,7 @@ export function Booking() {
                 disabled={mutation.isPending}
                 className="h-14 w-full rounded-full bg-primary font-semibold text-primary-foreground transition-colors hover:bg-primary/90 disabled:opacity-60"
               >
-                {mutation.isPending ? "Изпращане..." : "Запази безплатен тест"}
+                {mutation.isPending ? "Изпращане..." : CTA}
               </button>
             </form>
           )}
