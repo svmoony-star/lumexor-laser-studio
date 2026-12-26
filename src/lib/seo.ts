@@ -20,7 +20,7 @@ const OFFERS: Offer[] = [
   { name: "Пакет „До чиста кожа“ за татуировки до 5x5 см", price: 320 },
 ];
 
-/** Facts about the studio for search engines. Keep in step with the visible prices. */
+/** Facts for search engines. The owner is a private master working inside a tattoo studio, not a studio. Keep in step with the visible prices. */
 export function businessJsonLd() {
   return {
     "@type": "HealthAndBeautyBusiness",
@@ -29,7 +29,7 @@ export function businessJsonLd() {
     url: `${SITE_URL}/`,
     image: `${SITE_URL}/og.jpg`,
     description:
-      "Студио за лазерно премахване на татуировки и перманентен грим с Nd:YAG лазер в Пловдив.",
+      "Лазерно премахване на татуировки и перманентен грим с Nd:YAG лазер в Пловдив. Частен майстор Виталий Швец.",
     telephone: CONTACT.phoneHref.replace("tel:", ""),
     address: {
       "@type": "PostalAddress",
