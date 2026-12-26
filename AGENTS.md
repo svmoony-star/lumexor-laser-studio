@@ -32,5 +32,6 @@ use the editor.
 ## Project rules
 - All visitor-facing copy lives in `src/lib/site-content.ts`; section components in `src/components/site/` only lay it out. Why: the owner's texts and prices change often and must be editable in one place.
 - Booking requests go to the owner's assistant Jarvis (`src/lib/jarvis.server.ts`, secret `JARVIS_LEAD_KEY`, optional `JARVIS_URL`), which adds the client to its CRM and replies in WhatsApp; if Jarvis is unreachable they fall back to the owner's Telegram via the connector gateway (`src/lib/telegram.server.ts`). No database. Why: the owner wants every lead handled by Jarvis without losing any.
-- Photos are Lovable CDN assets imported through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo.
+- Photos are Lovable CDN assets imported through `src/assets/*.asset.json` pointers. Why: keeps media out of the repo. Exception: the small before/after pairs in `src/assets/cases/` are bundled files, matched by `key` to `CASES` in `site-content.ts`.
+- Search data (canonical, JSON-LD, og) comes from `src/lib/seo.ts`; new pages use `pageHead` and get a line in `public/sitemap.xml`. When prices change, update `OFFERS` there too. Why: search engines and AI assistants must see the same facts as visitors.
 - The site is dark-only: tokens live in `:root` of `src/styles.css`, no `.dark` block. Why: one visual direction, no theme switch.

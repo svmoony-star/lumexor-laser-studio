@@ -85,14 +85,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Премахване на татуировки и перманентен грим с Pico лазер в Пловдив. Виталий Швец.",
+          "Премахване на татуировки и перманентен грим с Nd:YAG лазер в Пловдив. Виталий Швец.",
       },
       { name: "author", content: "Lumexor" },
       { property: "og:title", content: "Lumexor — лазерно премахване на татуировки в Пловдив" },
       {
         property: "og:description",
         content:
-          "Премахване на татуировки и перманентен грим с Pico лазер в Пловдив. Виталий Швец.",
+          "Премахване на татуировки и перманентен грим с Nd:YAG лазер в Пловдив. Виталий Швец.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

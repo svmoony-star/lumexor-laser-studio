@@ -1,11 +1,11 @@
 import { Instagram, Phone } from "lucide-react";
-import { CONTACT, NAV } from "@/lib/site-content";
+import { CONTACT, CTA, NAV } from "@/lib/site-content";
 
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b bg-background/85 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5">
-        <a href="#top" className="flex shrink-0 items-center gap-2.5">
+        <a href="/" className="flex shrink-0 items-center gap-2.5">
           <img src="/favicon.svg" alt="" width={32} height={32} className="size-8" />
           <span className="font-display text-base font-medium tracking-wide">LUMEXOR</span>
         </a>
@@ -41,7 +41,8 @@ export function SiteHeader() {
             href="#booking"
             className="whitespace-nowrap rounded-full bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary/90"
           >
-            Безплатен тест
+            <span className="sm:hidden">Безплатен тест</span>
+            <span className="hidden sm:inline">{CTA}</span>
           </a>
         </div>
       </div>
