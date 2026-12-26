@@ -9,6 +9,14 @@ export const SERVICES = [
   { id: "package", label: "Пакет „До чиста кожа“" },
 ] as const;
 
+// The short choices shown in the form; the owner clarifies the details in the chat.
+export const FORM_CHOICES = [
+  { id: "tattoo", label: "Татуировка" },
+  { id: "brows", label: "Вежди или друг грим" },
+  { id: "skin", label: "Белези" },
+  { id: "consultation", label: "Още не знам" },
+] as const satisfies readonly { id: (typeof SERVICES)[number]["id"]; label: string }[];
+
 const serviceIds = SERVICES.map((s) => s.id) as [string, ...string[]];
 
 export const bookingSchema = z.object({
